@@ -1,0 +1,34 @@
+# Egern Configuration File
+# Save this as: esim-config.yaml
+
+# General settings
+general:
+  loglevel: info
+
+
+# HTTP proxy settings
+http:
+  # Enable MITM for Apple domain
+  mitm:
+    - "sq-device.apple.com"
+  
+  # Mock response for specific URL
+  mock:
+    - match: "^https://sq-device\.apple\.com/customer/ProfileEligibilityCheck"
+      response:
+        status: 200
+        headers:
+          Server: "Apple"
+          Date: "Fri, 20 Jun 2025 19:32:16 GMT"
+          Content-Type: "application/json"
+          Transfer-Encoding: "chunked"
+          Connection: "keep-alive"
+          X-XSS-Protection: "1; mode=block"
+          Pragma: "no-cache"
+          Strict-Transport-Security: "max-age=31536000; includeSubdomains"
+          X-Content-Type-Options: "nosniff"
+          Cache-Control: "no-store"
+          Expires: "Thu, 01 Dec 1983 20:00:00 GMT"
+          X-Frame-Options: "SAMEORIGIN"
+          X-B3-TraceId: "61a99176b7d25c58"
+        body: '{"result":"ALLOWED","responseCode":2000,"responseStatus":{"code":2000}}'
